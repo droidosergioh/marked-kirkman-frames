@@ -1,0 +1,30 @@
+con-leche: reading declarations.ndjson
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: parse done: 9970 fold records — the file's 9970, 0 built-in prelude records synthesised t=0.5s (parse 0.5s)
+con-leche: checking: 9970 declarations on 1 workers t=0.5s
+con-leche: check 499 (5%) t=0.5s
+con-leche: check 997 (10%) t=0.7s
+con-leche: check 1496 (15%) t=0.9s
+con-leche: check 1994 (20%) t=1.0s
+con-leche: check 2493 (25%) t=1.2s
+con-leche: check 2991 (30%) t=1.3s
+con-leche: check 3490 (35%) t=1.5s
+con-leche: check 3988 (40%) t=1.6s
+con-leche: check 4487 (45%) t=1.8s
+con-leche: check 4985 (50%) t=1.9s
+con-leche: check 5484 (55%) t=2.1s
+con-leche: check 5982 (60%) t=2.2s
+con-leche: check 6481 (65%) t=2.5s
+con-leche: check 6979 (70%) t=3.0s
+con-leche: check 7478 (75%) t=4.8s
+con-leche: check 7976 (80%) t=5.3s
+con-leche: check 8475 (85%) t=5.6s
+con-leche: check 8973 (90%) t=7.1s
+con-leche: check 9472 (95%) t=19.9s
+con-leche: check 9970 (100%) t=35.6s
+con-leche: check done: 9970 declarations t=35.6s (check 35.1s)
+con-leche: done: parse 0.5s, check 35.1s, 1 worker t=35.6s
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 35.1s
+con-leche: stats: check (one worker): 35.181s wall, 1 worker, 9970 records, busy 35.150s (99.9%)
+con-leche: stats: peak RSS 0.38 GiB
+con-leche: accepted 9970 declarations (--verified)

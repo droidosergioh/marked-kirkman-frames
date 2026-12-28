@@ -1,0 +1,12 @@
+Rebuilt and matched 12 packed Lean sources byte for byte
+Compatible pairs of classes by hole, first class fixed: 10 320 320 320
+Partial schedules after 0,1,2,3,4 holes: 1 10 96 16 0
+PASS  no (2;4)^4 frame
+Checked truncation choices for 23 <= k <= 100000
+Inadmissible input parameters rejected: 388
+Damaged schedules rejected by both checkers: 77
+Malformed or incomplete files rejected by C++: 8
+Basis and regression tests: 163 frames, 3276804 blocks, 9830412 pairs, 2457603 marked pairs
+Published lists: 74 frames, 13615944 blocks, 40847832 pairs, 10211958 marked pairs
+Matched logs/exceptions.csv byte for byte
+PASS  all requested tests

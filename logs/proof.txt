@@ -1,0 +1,185 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+01/50  Frames.Design
+02/50  Frames.Plan
+03/50  Frames.Exact
+04/50  Frames.Necessary
+05/50  Frames.Balance
+06/50  Frames.Patterns
+07/50  Frames.FourLocal
+08/50  Frames.Exception
+09/50  Frames.Cyclic
+10/50  Frames.Cert
+11/50  Frames.FromStarter
+12/50  Frames.Multiples
+13/50  Frames.TableBits
+14/50  Frames.Tabulation
+15/50  Frames.Orbit
+16/50  Frames.Develop
+17/50  Frames.Fifteen
+18/50  Frames.Master
+19/50  Frames.Patch
+20/50  Frames.Assembly
+21/50  Frames.Grid
+22/50  Frames.Square
+23/50  Frames.Inflate
+24/50  Frames.Join
+25/50  Frames.FourColumns
+26/50  Frames.Basis
+27/50  Frames.Truncate
+28/50  Frames.Induction
+29/50  Frames.Growth
+30/50  Frames.Starters
+31/50  Frames.Twos
+32/50  Frames.Fours
+33/50  Frames.Nineteen
+34/50  Frames.FiveColumns
+35/50  Frames.OneBasis
+36/50  Frames.Seeds
+37/50  Frames.Orbits
+38/50  Frames.Fourteen
+39/50  Frames.Eighteen
+40/50  Frames.TwentyThree
+41/50  Frames.Small
+42/50  Frames.Classification
+43/50  Frames.ThirtyFour
+44/50  Frames.Residues
+45/50  Frames.Palette
+46/50  Frames.Paint
+47/50  Frames.PaintData
+48/50  Frames.Spectrum
+49/50  Frames.Unordered
+50/50  Frames
+'Frames.completeSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.noTwoFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Residues.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Residues.twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Residues.fours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f2_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Palette.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.uniformSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allMultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Growth.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Plan.exactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f12_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformReview.missingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformReview.formulations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformReview.setSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Family.fiveColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.thirtyNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.smallThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking exported declarations with Nanoda
+nanoda_bin 0.4.31
+theorem Frames.completeSpectrum (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (groups : LE.le (OfNat.ofNat 2) n) :
+  Iff (Frames.ExistsFrame g n)
+    (And (LE.le (OfNat.ofNat 4) n)
+      (And (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))))
+        (Or (Ne g (OfNat.ofNat 2)) (Ne n (OfNat.ofNat 4))))) :=
+  _
+
+theorem Frames.sufficient (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (lo : LE.le (OfNat.ofNat 4) n)
+  (div : Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))))
+  (ex : Or (Ne g (OfNat.ofNat 2)) (Ne n (OfNat.ofNat 4))) :
+  Frames.Family g n :=
+  _
+
+theorem Frames.noTwoFour : Not (Frames.ExistsFrame (OfNat.ofNat 2) (OfNat.ofNat 4)) := _
+
+theorem Frames.divisible (g n : Nat) :
+  forall [inst._@.Frames.Balance.2431222903._hygCtx._hyg.8 : NeZero g],
+  LE.le (OfNat.ofNat 2) n → Frames.ExistsFrame g n → And (LE.le (OfNat.ofNat 4) n)
+    (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1)))) :=
+  _
+
+theorem Frames.uniformSpectrum (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (three : Dvd.dvd (OfNat.ofNat 3) g)
+  (lo : LE.le (OfNat.ofNat 2) n) :
+  Iff (Frames.ExistsFrame g n)
+    (And (LE.le (OfNat.ofNat 4) n)
+      (Eq (HMod.hMod (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 2)) (OfNat.ofNat 0))) :=
+  _
+
+theorem Frames.allMultiples (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (three : Dvd.dvd (OfNat.ofNat 3) g)
+  (lo : LE.le (OfNat.ofNat 4) n)
+  (parity : Eq (HMod.hMod (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 2)) (OfNat.ofNat 0)) :
+  Frames.Family g n :=
+  _
+
+theorem Frames.allSix (n : Nat) (lo : LE.le (OfNat.ofNat 4) n) : Frames.ExistsFrame (OfNat.ofNat 6) n := _
+
+theorem Frames.allTwelve (n : Nat) (lo : LE.le (OfNat.ofNat 4) n) : Frames.ExistsFrame (OfNat.ofNat 12) n := _
+
+theorem Frames.necessary (g n : Nat) :
+  forall [inst._@.Frames.Necessary.285543849._hygCtx._hyg.8 : NeZero g],
+  LE.le (OfNat.ofNat 2) n → Frames.ExistsFrame g n → And (LE.le (OfNat.ofNat 4) n)
+    (Eq (HMod.hMod (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 2)) (OfNat.ofNat 0)) :=
+  _
+
+theorem UniformReview.missingCount :
+  forall {X : Type 0} {g n : Nat} {q : X → Fin n} {R : UniformReview.Family n X} {S : Finset X}
+    [inst._@.Frames.Unordered.4058028564._hygCtx._hyg.18 : Fintype X],
+  UniformReview.Balanced g q S → UniformReview.IsKirkmanFrame q R → LT.lt (OfNat.ofNat 0) g → LE.le
+      (OfNat.ofNat 2) n →
+  (forall (i : Fin n),
+  Eq (Finset.card (R i)) g) :=
+  _
+
+theorem UniformReview.formulations :
+  forall {X : Type 0} {g n : Nat} {q : X → Fin n} {S : Finset X}
+    [inst._@.Frames.Unordered.3066878287._hygCtx._hyg.18 : Fintype X],
+  UniformReview.Balanced g q S → LT.lt (OfNat.ofNat 0) g → LE.le (OfNat.ofNat 2) n → Iff
+    (Exists
+      (fun (R : UniformReview.Family n X) => And (UniformReview.IsKirkmanFrame q R) (UniformReview.IsSubdesign q R S)))
+    (Frames.ExistsFrame g n) :=
+  _
+
+theorem UniformReview.setSpectrum :
+  forall {X : Type 0} {g n : Nat} {q : X → Fin n} {S : Finset X}
+    [inst._@.Frames.Unordered.881605801._hygCtx._hyg.18 : Fintype X],
+  UniformReview.Balanced g q S → LT.lt (OfNat.ofNat 0) g → LE.le (OfNat.ofNat 2) n → Iff
+    (Exists
+      (fun (R : Fin n → Finset (Finset (Finset X))) =>
+      And (UniformReview.IsKirkmanFrame q R) (UniformReview.IsSubdesign q R S)))
+    (And (LE.le (OfNat.ofNat 4) n)
+      (And (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))))
+        (Or (Ne g (OfNat.ofNat 2)) (Ne n (OfNat.ofNat 4))))) :=
+  _
+
+theorem Frames.Family.fiveColumns :
+  forall {g : Nat},
+  Frames.Family g (OfNat.ofNat 5) → Frames.Family g (OfNat.ofNat 7) → Frames.Family g (OfNat.ofNat 35) :=
+  _
+
+theorem Frames.Seeds.thirtyNine : Frames.Family (OfNat.ofNat 3) (OfNat.ofNat 39) := _
+
+theorem Frames.Seeds.smallThree (k : Nat) (lo : LE.le (OfNat.ofNat 2) k) (hi : LE.le k (OfNat.ofNat 21)) :
+  Frames.Family (OfNat.ofNat 3) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)) :=
+  _
+
+theorem Frames.Seeds.f8_4 : Frames.Family (OfNat.ofNat 8) (OfNat.ofNat 4) := _
+
+theorem Frames.Seeds.f12_10 : Frames.Family (OfNat.ofNat 12) (OfNat.ofNat 10) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10819 declarations with no errors
+
+Replaying all imports in an empty Lean kernel environment
+replaying Frames with --fresh
+PASS  50 modules and 32 axiom reports

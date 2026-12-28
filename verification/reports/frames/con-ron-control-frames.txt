@@ -1,0 +1,27 @@
+con-ron: reading declarations.ndjson
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: parse done: 9970 fold records — the file's 9970, 0 built-in prelude records synthesised; store 926549 expression, 322 level, 62099 name nodes t=0.797s (parse 0.797s)
+con-ron: checking: 9970 declarations on 1 workers t=0.797s
+con-ron: check 499 (5%) t=0.851s
+con-ron: check 997 (10%) t=1.041s
+con-ron: check 1496 (15%) t=1.122s
+con-ron: check 1994 (20%) t=1.203s
+con-ron: check 2493 (25%) t=1.353s
+con-ron: check 2991 (30%) t=1.433s
+con-ron: check 3490 (35%) t=1.545s
+con-ron: check 3988 (40%) t=1.639s
+con-ron: check 4487 (45%) t=1.733s
+con-ron: check 4985 (50%) t=1.811s
+con-ron: check 5484 (55%) t=1.903s
+con-ron: check 5982 (60%) t=1.992s
+con-ron: check 6481 (65%) t=2.132s
+con-ron: check 6979 (70%) t=2.457s
+con-ron: check 7478 (75%) t=3.620s
+con-ron: check 7976 (80%) t=3.997s
+con-ron: check 8475 (85%) t=4.152s
+con-ron: check 8973 (90%) t=4.652s
+con-ron: check 9472 (95%) t=14.459s
+con-ron: check 9970 (100%) t=25.971s
+con-ron: check failed at fold position 9969 t=25.972s (check 25.175s)
+con-ron: done: parse 0.797s, check 25.175s, 1 worker t=25.972s
+con-ron: rejected: type mismatch in theorem [at theorem UniformReview.setSpectrum, fold position 9969] (--verified) t=25.973s

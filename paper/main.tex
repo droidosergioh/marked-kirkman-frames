@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[sc,osf]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,fancyvrb}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=23pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143C53}
+\definecolor{ruleblue}{HTML}{7D94A0}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,pdfencoding=auto,
+ pdftitle={Kirkman frames with a subdesign on half of each group},
+ pdfauthor={Sergio Hernandez Lopez},pdfsubject={Combinatorial design theory}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Kirkman frames with a subdesign on half of each group}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height .35pt\hfill}}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.7pt}
+\setlist{nosep,topsep=3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\KTS}{\operatorname{KTS}}
+\newcommand{\STS}{\operatorname{STS}}
+\newcommand{\TD}{\operatorname{TD}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}[2]{F_{#1}(#2)}
+\newcommand{\dd}{\mathbin{\dot\cup}}
+\newcommand{\gap}{\medskip\noindent}
+\newcommand{\ty}[1]{\texttt{\small #1}}
+\newcommand{\kind}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\cert}[3]{\par\smallskip\begingroup\color{ink}\VerbatimInput[fontsize=\fontsize{#1}{#2}\selectfont,baselinestretch=1,formatcom=\frenchspacing]{#3}\endgroup\smallskip}
+\newcommand{\Z}[1]{\mathbb Z_{#1}}
+\newcommand{\Fp}{\mathcal F}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries Kirkman frames with a subdesign\\[3pt]on half of each group\par}
+\medskip
+{\normalsize\textbf{Sergio Hernandez Lopez}}\quad$\cdot$\quad{\small Preprint\quad$\cdot$\quad 28 December 2026}
+\end{center}
+\begin{abstract}
+We determine when a Kirkman frame with $n$ groups of size $2g$ contains
+a group-divisible triple system on $g$ points of each group. For positive
+$g$ and $n\ge2$ the answer is $n\ge4$ and $6\mid g(n-1)$, with the
+single exception $(g,n)=(2,4)$. For four groups a binary obstruction explains the exception,
+and a construction using color tables and ring multipliers gives
+the remaining difficult cases. Truncated transversal designs reduce the spectrum to
+$37$ explicit frames and two color tables. This settles all $74$
+parameter pairs listed as possible exceptions in three theorems of
+Dukes and Lamken. We give the finite data and a proof in Lean.
+\end{abstract}
+
+\section{The spectrum}\label{sec:intro}
+
+A \emph{group-divisible design} with block size three, or $3$-GDD, has
+a point set partitioned into \emph{groups} and a collection of triples
+meeting each group at most once. Every pair of points from different
+groups occurs in exactly one triple. A \emph{Kirkman frame} also has a
+partition of the triples into \emph{partial parallel classes}. Each such
+class partitions the complement of one group, called its hole.
+
+In a frame of type $(2g)^n$ there are $n$ groups, each of size $2g$.
+Mark $g$ points in each group. Write $\F{g}{n}$ for the assertion that
+there is such a frame with no triple containing exactly two marked
+points. Equivalently, the triples on marked points form a $3$-GDD of type
+$g^n$ on the indicated halves. Dukes and Lamken \cite{DL} denote this
+type by $(g;2g)^n$. The subdesign need not carry its own resolution.
+
+\begin{theorem}\label{th:main}
+For positive integers $g$ and $n\ge2$,
+\[
+  \F{g}{n}\quad\Longleftrightarrow\quad
+  n\ge4,\qquad 6\mid g(n-1),\qquad (g,n)\ne(2,4).
+\]
+\end{theorem}
+
+Without marks, Stinson's theorem \cite{S} requires just $n\ge4$ and
+$3\mid g(n-1)$. The condition on the marks is extremal. If $a<2g$ points per group
+form a subdesign, a point outside it meets $a(n-1)$ marked partners
+in $g(n-1)$ triples, at most one per triple. Thus $a\le g$. Equality
+forces every triple to have one or three marked points.
+
+Dukes and Lamken used these frames to embed Steiner triple systems
+in Kirkman triple systems. Their Theorems~3.6, 3.8 and 3.9
+\cite{DL} leave respectively $6$, $7$ and $61$ possible exceptions
+for $g=3,12,6$. Theorem~\ref{th:main} supplies every one and treats arbitrary $g$.
+For $g=1$ the result already follows from \cite[Theorem~1.1 and
+Proposition~2.3]{DL}. Our proof includes this case independently.
+
+To view the result as a scheduling problem, split $2gn$ participants
+into $n$ teams and designate half of each team. In each round one team
+sits out and everyone else forms triples across teams. Each pair of
+participants from distinct teams must meet exactly once. Two designated
+participants may meet only with a third designated participant. For
+example, four teams of four admit an unmarked schedule but fail with
+marks. Four teams of twelve can do it in $24$ rounds.
+The latter case was singled out in the remark after
+\cite[Theorem 3.9]{DL}.
+
+The proof first explains the obstruction. A common reduction then
+uses the three ingredients $\F{6}{4},\F{6}{5},\F{6}{6}$ at different
+scales. Section~\ref{sec:color} treats the four-group case where the
+smallest proposed input fails.
+
+
+\clearpage
+\section{Necessary conditions and the exceptional frame}\label{sec:obstruction}
+
+There is an intergroup pair since $g>0$ and $n\ge2$.
+Its class uses three groups and omits another, so $n\ge4$.
+Each point meets $2g(n-1)$ partners, two per class containing it.
+Of $R$ classes, $R-g(n-1)$ omit any given group. Each class has a unique
+hole, so $n(R-g(n-1))=R$. Thus $R=gn$, with $g$ classes per hole.
+The class size in points is $2g(n-1)$ and the marked replication
+number is $g(n-1)/2$. Hence $6\mid g(n-1)$.
+
+In fact every class has exactly $g(n-1)/6$ all-marked triples. Each
+of its $2g(n-1)/3$ triples accounts for at least one of the $g(n-1)$
+marks, and every all-marked triple accounts for two more.
+
+\begin{lemma}\label{lem:no}
+There is no frame of type $(2;4)^4$.
+\end{lemma}
+\begin{proof}
+Use bits for status ($0$ marked, $1$ unmarked) and, independently, for
+the two labels at each status in a group. Arithmetic on bits is modulo
+two. Each class has four triples, each with one or three marks
+by Section~\ref{sec:intro}. The six marks force one all-marked triple.
+One mark per group remains for the other three triples. In group
+order the status vectors are
+\[
+  000,\quad 011,\quad 101,\quad 110 .
+\]
+For a class $c$ with hole $h$ and two other distinct groups $i,j$, let
+$L_c(i,j;x,y)$ be the label at $i$ in the unique triple with statuses
+$x,y$ at $i,j$. Changing $y$ flips this label.
+
+\smallskip\noindent\emph{Changes between classes.}
+Compare the two classes with hole $h$. For fixed $i,x$, whether
+$L_c(i,j;x,y)$ changes is independent of $y$ since both labels flip.
+It is independent of the neighbor $j$ as well, since fixing status
+$y$ at $j$ fixes $x+y$ at the third group. To compare two holes
+$h,k\ne i$, use the remaining group $j$. For any fixed $x,y$, the four
+classes missing $h$ or $k$ give all four ordered label pairs at $i,j$,
+by unique pair coverage. Each coordinate takes each value twice.
+Consequently the first coordinate changes between the two classes for
+$h$ if and only if it does for $k$. Denote the change bit by $D_i(x)$.
+
+If $D_i(x)=D_j(y)=0$ for $i\ne j$, the two classes for the same hole
+would repeat a pair. Thus at most one group has a zero change bit.
+Choose $i$ with $D_i(0)=D_i(1)$ and, for each $j\ne i$, a status $y_j$
+with $D_j(y_j)=1$. This is possible by taking as $i$ the group with
+two zero bits if there is one, and any group with two ones otherwise.
+
+\smallskip\noindent\emph{Three distinct bits.}
+For a neighbor $j$ and a class $c$ containing groups $i,j$ put
+\[
+ A_{ij}=L_c(i,j;0,y)+L_c(i,j;1,y).
+\]
+The sum is independent of $y$, and of the class with a given hole by
+the choice of $i$. For the two possible holes choose one class each
+so the labels at $j$ match for $x=0$, $y=y_j$. This uses $D_j(y_j)=1$.
+They still match for $x=1$ since both flip. Hence for each $x$ the
+labels at $i$ are opposite by pair uniqueness. The sum is the same
+for both holes.
+
+Finally take any two neighbors $j,k$ in a common class with $i$.
+For $x=0$, prescribing status zero at $j$ or at $k$ selects the same
+triple. For $x=1$ these choices select the two different labels at $i$.
+Hence $A_{ij}\ne A_{ik}$. The three neighbors of $i$ would have three
+pairwise distinct bits.
+\end{proof}
+
+\clearpage
+\section{Combining frames}\label{sec:comb}
+
+We give the assembly details to specify exactly how the classes fit.
+These operations use inflation and filling as in \cite[Propositions
+3.1--3.2]{DL}, and the fundamental construction for group-divisible
+designs \cite{Wil}. Index the classes missing any given group by
+$0,\ldots,g-1$. In constructions only, $\F{g}{1}$ denotes the
+degenerate frame with $g$ indexed empty classes.
+
+\begin{lemma}[Inflation]\label{lem:scale}
+$\F{g}{n}$ implies $\F{mg}{n}$ whenever $m$ is positive and odd or $m=4$.
+\end{lemma}
+\begin{proof}
+Replace each point by $m$ copies of the same status in its group.
+Order the three points in each triple. For odd $m$, give this triple
+the suffixes
+\[
+  (x,x+y,x+2y),\qquad x,y\in\Z m.
+\]
+At $m=4$ use the field of order four and replace $2$ by a root $w$ of
+$w^2+w+1=0$. Each fixed $y$ gives one new class from each old class
+as $x$ varies within every triple. Any two suffix coordinates determine
+$x,y$, proving pair coverage.
+\end{proof}
+
+A \emph{master} consists of $k$ points partitioned into parts, with
+nonempty rows meeting each part at most once and covering each pair from
+different parts once. Row lengths may vary. Empty parts may be ignored.
+
+\begin{lemma}[Splitting groups]\label{lem:combine}
+Let $g,k,m\ge1$ and $\epsilon\in\{0,1\}$. Suppose $\F{mg}{b}$ holds for
+every row length $b$ and $\F{g}{ma+\epsilon}$ for every positive part
+size $a$. Then $\F{g}{mk+\epsilon}$ holds.
+\end{lemma}
+\begin{proof}
+Replace each master point $u$ by $m$ groups of size $2g$. Treat their
+union as one group of size $2mg$ with $mg$ marks in the frame on each
+row containing $u$. If $\epsilon=1$ introduce one additional group $Z$.
+Fill each part, together with $Z$ if present, with its given frame.
+This covers pairs within a part and pairs to $Z$ exactly once. Pairs
+between parts are covered by their unique row.
+
+Label the $mg$ classes omitting the union at $u$ by $(j,r)$, where
+$j$ selects one of its $m$ groups and $0\le r<g$. Join all classes with
+this label in rows through $u$ to the class with index $r$ omitting
+group $j$ at $u$ in its part filling. The sets $B\setminus\{u\}$ over rows $B\ni u$ partition
+all master points outside the part of $u$.
+Thus the joined class covers precisely the complement of the desired
+group. If $Z$ is present, join the classes missing $Z$ across all
+fillings by common index. These unions exhaust the blocks.
+\end{proof}
+
+With singleton parts and one row we get the useful implication
+\begin{equation}\label{eq:single}
+ \F{mg}{b}\ \text{and}\ \F{g}{m+1}\quad\Longrightarrow\quad
+ \F{g}{mb+1}.
+\end{equation}
+In particular, inflating by three and then applying \eqref{eq:single}
+gives $\F{g}{3b+1}$ from $\F{g}{b}$ and $\F{g}{4}$.
+
+\clearpage
+\section{Reduction to finite intervals}\label{sec:grid}
+
+A transversal design $\TD(d,q)$ is a master with $d$ parts of size
+$q$ and rows of length $d$. We require $\TD(6,q)$ for $q\ge5$
+coprime to six and for $q=9$. For the former take all rows
+\begin{equation}\label{eq:row}
+ (x,\ y,\ x+y,\ x+2y,\ x+3y,\ x+4y),\qquad x,y\in\Z q.
+\end{equation}
+All differences of finite slopes are units. For $q=9$ use the field
+$\FF_3[w]/(w^2+1)$ and slopes $1,2,w,1+w$ in the last four
+coordinates. In either case any two entries determine the row.
+Keeping just $r,s$ points in the last two parts gives a master on
+$k=4q+r+s$ points with rows of lengths $4,5,6$.
+
+\begin{lemma}[Choice of sizes]\label{lem:sizes}
+Every $k\ge23$ admits this representation with $3\le r\le q$ and
+$s=0$ or $3\le s\le q$. For $k=22$ take $(q,r,s)=(5,2,0)$.
+\end{lemma}
+\begin{proof}
+The intervals $[4q+3,6q]$ for $q=5,7,9,11$ cover $23$ through $66$.
+For $k\ge67$ choose the largest $q\le\lfloor(k-3)/4\rfloor$ coprime
+to six. Then $q\ge13$, with a gap of at most three. Hence $4q+3\le k$
+and $k\le4q+18\le6q$. Write $d=k-4q$. If $d\le q$ take $(d,0)$.
+Otherwise use $(\min(q,d-3),\max(3,d-q))$ as $(r,s)$.
+\end{proof}
+
+\begin{lemma}[Two inductions]\label{lem:ind}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item If $\F{g}{n}$ holds for $4\le n\le23$, it holds for all $n\ge4$.
+\item Let $(g,m)$ be $(2,3)$ or $(3,2)$. Assume $\F{6}{b}$ for
+$b=4,5,6$. If $\F{g}{mk+1}$ holds for $2\le k\le21$, it holds for
+all $k\ge2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i) use strong induction with $k=n-1\ge23$. Apply
+Lemma~\ref{lem:combine} with $m=\epsilon=1$ to the truncated design.
+Each row length is in the given interval and each positive part size
+$a$ satisfies $4\le a+1<n$.
+
+For (ii) use strong induction on $k\ge22$. Apply the same construction
+with the specified $m$ and $\epsilon=1$. The row frames have $mg=6$
+and every positive part size satisfies $2\le a<k$.
+\end{proof}
+
+Two small masters will also be useful. For $q=4,5$ use
+$\TD(4,q)$ given by adjoining $y$ to the three suffixes in
+Lemma~\ref{lem:scale}. Lemma~\ref{lem:combine} with $m=1$ then gives
+\begin{equation}\label{eq:fourcol}
+ \F{g}{4}\ \text{and}\ \F{g}{q+\epsilon}
+ \quad\Longrightarrow\quad \F{g}{4q+\epsilon}.
+\end{equation}
+For $q=4$, inserting $x+(1+w)y$ before $y$ gives a $\TD(5,4)$.
+Delete one point in its last part to obtain a master on nineteen points
+with row lengths four and five and part sizes four and three.
+
+\clearpage
+\section{Four groups and the color construction}\label{sec:color}
+
+Inflation from $\F{2}{4}$ is impossible by Lemma~\ref{lem:no}.
+To construct $\F{2t}{4}$, begin with a table in which each intergroup
+pair appears $t$ times, once in each color. Partial classes may mix
+colors. This extra freedom makes the construction possible.
+
+\begin{lemma}\label{lem:color}
+If $t=4$ or $t>1$ with $\gcd(t,6)=1$, then $\F{2t}{4}$ holds.
+\end{lemma}
+\begin{proof}
+A table in $b$ colors uses four groups $0,1,2,3$ of size four,
+with the status and label bits of Lemma~\ref{lem:no}. It has $2b$
+classes per hole. Each class partitions the other three groups
+into four triples of even status sum. Each triple occurrence gets a
+color, and the triples of each color cover all intergroup pairs once.
+
+Here are two tables. In the line $\ty{C}b/h$ each word specifies one
+class missing $h$. Its two decimal digits give an integer $M$.
+The four digits after the dot are the colors of the triples with
+status vectors $000,011,101,110$, in that order. Use the three
+active groups in increasing order. For status vector $s$ the label
+bit in position $j=0,1,2$ is
+\begin{equation}\label{eq:mask}
+  s_{j+1\bmod3}+
+  \left\lfloor M/2^{2j+s_j}\right\rfloor\pmod2 .
+\end{equation}
+\begin{center}
+\begin{minipage}{0.72\linewidth}
+\cert{10}{12.2}{color.txt}
+\end{minipage}
+\end{center}
+For example, the first word for hole zero gives label vectors
+$000,110,011,101$. Formula~\eqref{eq:mask} gives both labels at each
+status in each active group. For the color check, list the three
+pairs of each triple under its color. In each of the five color lists
+the sorted pairs are precisely the $6\cdot4^2=96$ intergroup pairs.
+
+For $t$ coprime to six we have $t\ge5$ odd. Take one three-color
+table and $(t-3)/2$ two-color tables, with disjoint colors identified
+with $R=\Z t$. Use slopes $\alpha_i=i$ for $0\le i<4$.
+For $t=4$ take two two-color tables, identify the four colors with
+$R=\FF_4$ and use slopes $0,1,w,1+w$. In each ring every difference
+of two distinct slopes is a unit.
+
+Concatenate the classes for each hole. Give each point a suffix in $R$.
+For a triple of color $d$, use its $t$ copies with suffix
+$x+\alpha_i d$ in group $i$, as $x$ runs over $R$. All $4t$ triples
+from one old class stay together. This gives $2t$ classes per hole,
+with each eligible point appearing once in each class. Suffixes $u,v$
+in groups $i,j$ determine $d$ by $v-u=(\alpha_j-\alpha_i)d$.
+The underlying pair occurs once in that color and $x=u-\alpha_i d$
+is forced. Thus repeated masks in the tables cause no repeated pairs.
+\end{proof}
+
+\clearpage
+\section{Finite data and completion of the proof}\label{sec:basis}
+
+\begin{lemma}[Finite ingredients]\label{lem:base}
+The following $37$ frames exist.
+\begin{center}
+\small\normalfont\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}c l l@{}}
+\toprule
+$g$ & $n$ & Appendix\\
+\midrule
+1 & $7,13,19$ & \ref{ap:one}\\
+2 & $7,10,19,22$ & \ref{ap:two}\\
+  & $13,16,28,40,52$ & \ref{ap:even}\\
+  & $34$ & \ref{ap:bundle}\\
+3 & $5$ & \ref{ap:direct}\\
+  & $9,11,15,23,27$ & \ref{ap:three}\\
+4 & $4,10$ & \ref{ap:four}, \ref{ap:even}\\
+6 & $4,5,6$ & \ref{ap:direct}\\
+  & $8,9,12$ & \ref{ap:even}\\
+  & $14,15,18$ & \ref{ap:mix}, \ref{ap:mix2}\\
+  & $11,23$ & \ref{ap:sign}\\
+12 & $6$ & \ref{ap:mix2}\\
+   & $8,12,14,18$ & \ref{ap:even}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\end{lemma}
+\begin{proof}
+For the cyclic starters check the four multiset identities in
+Appendix~\ref{ap:one}. For the signed table use Appendix~\ref{ap:sign}.
+For the remaining frames expand the classes and apply the incidence
+test of Appendix~\ref{ap:direct}. The finite computation succeeds.
+Section~\ref{sec:check} describes independent implementations.
+\end{proof}
+
+\begin{prop}\label{prop:interval}
+$\F{6}{n}$ and $\F{12}{n}$ hold for every $n\ge4$. For $g=1,2,3,4$
+all cases allowed by Theorem~\ref{th:main} hold as well.
+\end{prop}
+\begin{proof}
+We give the steps in dependency order. Use
+Lemma~\ref{lem:base} whenever a frame is called a direct input.
+
+\kind{First $g=6$, then $g=1$.}
+Inflate $\F{2}{7}$ and $\F{2}{10}$ by three. Together with the direct
+inputs this covers $4$ through $12$, and $14,15,18,23$.
+Use $3b+1$ with $b=4,6,7$ for $13,19,22$, and \eqref{eq:fourcol}
+for $16,17,20,21$. Now Lemma~\ref{lem:ind}(i) gives $\F{6}{n}$
+for every $n\ge4$. In \eqref{eq:single} take $g=1,m=6$.
+Using $\F{1}{7}$ gives $\F{1}{6b+1}$ for every $b\ge4$.
+The three smaller positive values of $b$ are direct.
+This obtains the entire $g=1$ family with only three starters for
+that value of $g$.
+
+\kind{Preparing $g=12$.}
+Inflate $\F{4}{4}$ and $\F{4}{10}$ by three to get $\F{12}{4}$
+and $\F{12}{10}$. For $n=5,7$ inflate $\F{3}{n}$ by four.
+Here $\F{3}{5}$ is direct and $\F{3}{7}$ is the triple inflation
+of $\F{1}{7}$. We now have $\F{12}{b}$ for $b=4,5,7,8,10$.
+In particular $\F{12}{8}$ comes directly from Appendix~\ref{ap:even}.
+These are all the $g=12$ inputs needed before establishing the
+general $g=3$ case.
+
+\newpage
+\kind{The odd orders for $g=3$.}
+We need the odd numbers from $5$ to $43$.
+Inflate $\F{1}{n}$ by three for $n\equiv1\pmod6$. Use
+\eqref{eq:single} with $m=4$, the five prepared frames and
+$\F{3}{5}$ for $17,21,29,33,41$. Only $35,39$ remain beyond the
+direct inputs. For $35$ drop one part of $\TD(6,7)$ and apply
+Lemma~\ref{lem:combine} with $m=1,\epsilon=0$, using $\F{3}{5}$
+on rows and $\F{3}{7}$ on parts. For $39=2\cdot19+1$, use the
+nineteen-point master of Section~\ref{sec:grid}, $m=2$, $\epsilon=1$,
+row frames $\F{6}{4},\F{6}{5}$ and fillings $\F{3}{9},\F{3}{7}$.
+Apply Lemma~\ref{lem:ind}(ii).
+
+\kind{Completing $g=12$ and $g=4$.}
+For $g=12$, inflate $\F{3}{n}$ by four for every odd $n\ge5$.
+With the prepared and direct inputs this leaves just $16,20,22$
+in the interval through $23$. Use \eqref{eq:fourcol} for $16,20$
+and $3b+1$ with $b=7$ for $22$. Apply Lemma~\ref{lem:ind}(i).
+For $g=4$, the cases $4,10$ are direct and $7$ follows by inflating
+$\F{1}{7}$ by four. Every remaining $n=3b+1$, $b\ge4$, follows from
+$\F{12}{b}$ and $\F{4}{4}$ by \eqref{eq:single}.
+
+\kind{Finally $g=2$.}
+We need $n=3k+1$ for $k\ge2$. The inputs cover
+$7,10,13,16,19,22,28,34,40,52$. Apply \eqref{eq:single} with $m=6$,
+$b=4,\ldots,10$, using $\F{12}{b}$ and $\F{2}{7}$, for
+$25,31,37,43,49,55,61$. For $46,64$ take $m=9$, $b=5,7$.
+Here $\F{18}{b}$ comes from $\F{6}{b}$ by inflation, and the filling
+is $\F{2}{10}$. Finally $58=3\cdot19+1$. Use the nineteen-point master
+with $m=3$, $\epsilon=1$, row frames $\F{6}{4},\F{6}{5}$ and
+fillings $\F{2}{13},\F{2}{10}$. This covers $2\le k\le21$, so
+Lemma~\ref{lem:ind}(ii) finishes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Necessity follows from Section~\ref{sec:obstruction}. We
+use strong induction on $g$.
+
+If $3\mid g$ and $g$ is odd, $n$ must be odd. Start with $\F{3}{n}$
+and inflate by the odd factor $g/3$. For $g\equiv6\pmod{12}$ or
+$g\equiv12\pmod{24}$ start with $\F{6}{n}$ or $\F{12}{n}$ respectively,
+again with odd inflation. If $24\mid g$ then $6\mid g/4$.
+Apply induction to $g/4$ and inflate by four.
+
+Suppose $3\nmid g$, so $n\equiv1\pmod3$. For odd $g$ we have
+$n\equiv1\pmod6$ and use odd inflation from $\F{1}{n}$. For $g\equiv2\pmod4$ and
+$n\ge7$ use $\F{2}{n}$ with odd inflation. In this residue class at
+$n=4$, the exclusion gives $t=g/2>1$ and $\gcd(t,6)=1$.
+Apply Lemma~\ref{lem:color}. For $g\equiv4\pmod8$ use $\F{4}{n}$ with odd
+inflation. For $8\mid g$, Lemma~\ref{lem:color} covers $(8,4)$ by taking $t=4$.
+In every other case $g/4$ is even and admissible, so induction and
+inflation by four finish the proof.
+\end{proof}
+
+\clearpage
+\section{Verification and scope}\label{sec:check}
+
+\kind{Checking the printed data.}
+The supplement includes \ty{read\_pdf.py}. It extracts the entries
+from the typeset article with \ty{pdftotext -layout}. From those
+entries it reconstructs the $37$ frames and checks both color tables,
+the signed table and all $28$ triples realizing its signs. It also
+regenerates the packed data used by the formal proof. For $(8,4)$
+it develops the two-color table twice over $\FF_4$ and checks the
+resulting frame directly.
+
+\kind{Checking schedules.}
+The constructor \ty{build.py} and the stand-alone C++ program
+\ty{verify.cpp} count every pair and every class--point incidence.
+The C++ program reads only $g,n$ and class-labeled triples.
+Both agree on all $74$ pairs listed in \cite[Theorems~3.6, 3.8, 3.9]{DL},
+comprising $13\,615\,944$ triples and $40\,847\,832$ intergroup
+pairs. A further test covers $163$ inputs, some shared with those
+lists. For $(2,4)$ the program \ty{exception.py} enumerates the
+$2^6$ possible classes per hole from the four status patterns of
+Lemma~\ref{lem:no}. After fixing the first class by relabeling,
+the counts of partial schedules after completing each successive
+hole with two pair-disjoint classes are $10,96,16,0$.
+
+\kind{The exact formal statement.}
+Take any finite set $X$, any map $q:X\to\{0,\ldots,n-1\}$ with
+fibres of size $2g$, and any $S\subseteq X$ meeting each fibre
+in $g$ points. The conclusion of \ty{UniformReview.setSpectrum}
+in \ty{Frames/Unordered.lean}, under these hypotheses and
+$g>0$, $n\ge2$, is
+\begin{center}
+\begin{minipage}{.93\linewidth}
+\begin{Verbatim}[fontsize=\small,formatcom=\color{ink}]
+(exists R : Fin n -> Finset (Finset (Finset X)),
+   IsKirkmanFrame q R and IsSubdesign q R S)
+ iff 4 <= n and 6 divides g * (n-1) and (g != 2 or n != 4).
+\end{Verbatim}
+\end{minipage}
+\end{center}
+Here the logical symbols are rendered in words. The members of
+$R(i)$ are sets of unordered triples. The first predicate requires
+transversality, a partition of the complement of fibre $i$ by each
+class and unique coverage of every intergroup pair across all
+classes. The second requires unique coverage of each intergroup
+pair in $S$ by a triple contained in $S$.
+
+The lemma \ty{missingCount} derives $|R(i)|=g$. The equivalence
+\ty{formulations} then permits canonical labels, indices for the
+classes and ordered representatives of triples in
+\ty{Frames.completeSpectrum}. For a construction, we verify
+the marking condition, coverage of every required class--point
+and ordered pair incidence, and the number $B$ of blocks. We have
+\[
+ 3B=gn \cdot 2g(n-1),\qquad 6B=2gn \cdot 2g(n-1).
+\]
+The right sides count the required incidences. Thus each occurs
+exactly once and no other occurs. In particular transversality and
+omission of the hole follow, as proved in \ty{Frames.Plan.exactness}.
+Finite tests use kernel
+reduction. The replay lists only \ty{propext}, \ty{Classical.choice}
+and \ty{Quot.sound} as axioms.
+
+\clearpage
+\section{Relation to subsystem embeddings}
+
+The marked groups can also be used to construct resolutions without
+holes. For example, in a frame with $g=1$, adjoin a point $\infty$.
+Add its triple with the two points in group $i$ to the unique class
+missing $i$. The resulting Kirkman triple system on $2n+1$ points
+contains a Steiner triple system on the $n$ marks. This is the
+completion in \cite[Proposition~2.3]{DL}.
+
+The companion study \cite{K} determines which subsystem orders occur
+in Kirkman triple systems. Its Lemma~6 uses $\F{6}{4},\F{6}{5},\F{6}{6}$
+and establishes the cases $g=1,3$ for the subsystem construction.
+The two studies count the shared frame results once, here in
+Proposition~\ref{prop:interval}. Our proof uses the reduced set of
+ingredients in Lemma~\ref{lem:base} and is independent of \cite{K}.
+The contributions specific to this paper are the classification
+for arbitrary $g$, the binary obstruction and the construction from
+two color tables. Other marked proportions, unequal group sizes and
+a prescribed isomorphism type for the subdesign are outside the
+scope of Theorem~\ref{th:main}.
+
+\kind{Participation counts.}
+Every designated participant in the scheduling interpretation
+spends exactly $g(n-1)/2$ rounds in all-designated triples, meeting
+two of the $g(n-1)$ designated partners in each such round. In the
+other $g(n-1)/2$ active rounds both partners are undesignated.
+Every undesignated participant meets one partner of each kind per
+active round. For the four teams of twelve in Section~\ref{sec:intro},
+\begin{center}
+\verb|python3 build.py 6 4 --export rounds.csv|
+\end{center}
+gives all $288$ triples. Each participant meets $36$ partners in $18$
+active rounds. The model imposes no constraints on their order.
+
+\kind{Reproduction.}
+Run \ty{python3 verify\_all.py --exceptions} for the construction
+tests. The formal directory contains the pinned Lean and Mathlib
+versions, the independent Nanoda replay configuration and
+\ty{recheck.py}. Its \ty{--nanoda --fresh} options request both
+Nanoda and a fresh Lean kernel check. The proof does not depend on
+a solver or on the success of the original construction searches.
+
+\kind{Disclosure.}
+This paper was made with AI.
+
+{\small \href{https://github.com/droidosergioh/marked-kirkman-frames}{Source code and verification files}.\quad \textcopyright{} 2026 Sergio Hernandez Lopez.\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+
+\begin{thebibliography}{9}\small
+\bibitem{DL}
+P.~J. Dukes and E.~R. Lamken,
+\href{https://doi.org/10.1002/jcd.21844}{An update on the existence of Kirkman triple systems with Steiner triple systems as subdesigns},
+\emph{J. Combin. Des.} \textbf{30} (2022), 581--608.
+Theorem numbers refer to \href{https://arxiv.org/abs/2110.07874}{arXiv:2110.07874}.
+\bibitem{K}
+S.~Hernandez Lopez,
+\href{https://github.com/droidosergioh/kirkman-steiner-spectrum}{\emph{The Steiner subsystem spectrum of Kirkman triple systems}},
+companion preprint, December 2026.
+\bibitem{S}
+D.~R. Stinson,
+\href{https://www.sciencedirect.com/science/article/pii/0012365X87900604}{Frames for Kirkman triple systems},
+\emph{Discrete Math.} \textbf{65} (1987), 289--300.
+\bibitem{Wil}
+R.~M. Wilson, \href{https://ir.cwi.nl/pub/13078/13078D.pdf\#page=26}{Constructions and uses of pairwise balanced designs},
+\emph{Math. Centre Tracts} \textbf{55} (1974), 18--41.
+\end{thebibliography}
+
+\appendix
+\input{certificates}
+\end{document}

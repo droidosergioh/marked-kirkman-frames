@@ -1,0 +1,34 @@
+import Frames
+
+#print axioms Frames.completeSpectrum
+#print axioms Frames.sufficient
+#print axioms Frames.noTwoFour
+#print axioms Frames.divisible
+#print axioms Frames.colored
+#print axioms Frames.Residues.ones
+#print axioms Frames.Residues.twos
+#print axioms Frames.Residues.fours
+#print axioms Frames.Seeds.f2_34
+#print axioms Frames.Palette.produce
+#print axioms Frames.uniformSpectrum
+#print axioms Frames.allMultiples
+#print axioms Frames.allSix
+#print axioms Frames.allTwelve
+#print axioms Frames.necessary
+#print axioms Frames.Growth.all
+#print axioms Frames.Plan.exactness
+#print axioms Frames.Seeds.f6_10
+#print axioms Frames.Seeds.f6_14
+#print axioms Frames.Seeds.f6_15
+#print axioms Frames.Seeds.f6_18
+#print axioms Frames.Seeds.f6_23
+#print axioms Frames.Seeds.f12_6
+#print axioms Frames.Seeds.f12_18
+#print axioms UniformReview.missingCount
+#print axioms UniformReview.formulations
+#print axioms UniformReview.setSpectrum
+#print axioms Frames.Family.fiveColumns
+#print axioms Frames.Seeds.thirtyNine
+#print axioms Frames.Seeds.smallThree
+#print axioms Frames.Seeds.f8_4
+#print axioms Frames.Seeds.f12_10

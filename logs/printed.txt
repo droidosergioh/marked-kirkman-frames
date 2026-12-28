@@ -1,0 +1,8 @@
+Decoded 104 table records on 149 printed lines
+Signed table verified: 144 class entries and 288 ordered pair signs
+All 28 displayed triples realize their prescribed signs
+Direct, ternary, signed, cyclic frames: 9 5 2 21
+Checked 5 colors, 40 partial classes, 160 colored triples
+Rebuilt and matched 12 packed Lean sources byte for byte
+Basis and regression tests: 37 frames, 138000 blocks, 414000 pairs, 103500 marked pairs
+PASS  all printed certificates

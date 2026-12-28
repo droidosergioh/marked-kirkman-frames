@@ -1,0 +1,19 @@
+frames
+  Uncompressed bytes 50278032 SHA-256 d7cf2608358cd796ff007f54a6f4f16ed322dbfc5918e1986b5f2d3d27f16f1f
+  Roots 32 including UniformReview.setSpectrum, Frames.completeSpectrum
+  Axioms Classical.choice, Quot.sound, propext
+  Records 9970 | inductive groups 396 | types 396 | constructors 451 | recursors 398 | named entries 10819
+  Running con-ron-frames
+  PASS con-ron accepted 9970 declarations (--verified)
+  Running con-leche-frames
+  PASS con-leche accepted 9970 declarations (--verified)
+  Running nanoda_bin-frames
+  PASS nanoda_bin Checked 10819 declarations with no errors
+  Replacing the type of UniformReview.setSpectrum with False in the temporary copy
+  Running con-ron-control-frames
+  PASS negative control, rejected the type of UniformReview.setSpectrum
+  Running con-leche-control-frames
+  PASS negative control, rejected the type of UniformReview.setSpectrum
+  Running nanoda_bin-control-frames
+  PASS negative control, mismatched type triggered the equality assertion
+PASS proof replay

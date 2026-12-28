@@ -1,0 +1,88 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+01/50  Frames.Design
+02/50  Frames.Plan
+03/50  Frames.Exact
+04/50  Frames.Necessary
+05/50  Frames.Balance
+06/50  Frames.Patterns
+07/50  Frames.FourLocal
+08/50  Frames.Exception
+09/50  Frames.Cyclic
+10/50  Frames.Cert
+11/50  Frames.FromStarter
+12/50  Frames.Multiples
+13/50  Frames.TableBits
+14/50  Frames.Tabulation
+15/50  Frames.Orbit
+16/50  Frames.Develop
+17/50  Frames.Fifteen
+18/50  Frames.Master
+19/50  Frames.Patch
+20/50  Frames.Assembly
+21/50  Frames.Grid
+22/50  Frames.Square
+23/50  Frames.Inflate
+24/50  Frames.Join
+25/50  Frames.FourColumns
+26/50  Frames.Basis
+27/50  Frames.Truncate
+28/50  Frames.Induction
+29/50  Frames.Growth
+30/50  Frames.Starters
+31/50  Frames.Twos
+32/50  Frames.Fours
+33/50  Frames.Nineteen
+34/50  Frames.FiveColumns
+35/50  Frames.OneBasis
+36/50  Frames.Seeds
+37/50  Frames.Orbits
+38/50  Frames.Fourteen
+39/50  Frames.Eighteen
+40/50  Frames.TwentyThree
+41/50  Frames.Small
+42/50  Frames.Classification
+43/50  Frames.ThirtyFour
+44/50  Frames.Residues
+45/50  Frames.Palette
+46/50  Frames.Paint
+47/50  Frames.PaintData
+48/50  Frames.Spectrum
+49/50  Frames.Unordered
+50/50  Frames
+'Frames.completeSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.noTwoFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Residues.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Residues.twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Residues.fours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f2_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Palette.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.uniformSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allMultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Growth.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Plan.exactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f6_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f12_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformReview.missingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformReview.formulations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformReview.setSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Family.fiveColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.thirtyNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.smallThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Seeds.f12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export information {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '8ace68f13a4e75a6379035dc8cb6366221ca8c1d', 'version': '4.37.0'}}
+Uncompressed bytes 50278032 digest d7cf2608358cd796ff007f54a6f4f16ed322dbfc5918e1986b5f2d3d27f16f1f
+Compressed bytes 6546308
+PASS  50 modules and 32 axiom reports
+PASS export declarations.ndjson.xz

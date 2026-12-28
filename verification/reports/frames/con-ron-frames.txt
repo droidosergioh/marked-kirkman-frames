@@ -1,0 +1,27 @@
+con-ron: reading declarations.ndjson
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: parse done: 9970 fold records — the file's 9970, 0 built-in prelude records synthesised; store 926549 expression, 322 level, 62099 name nodes t=0.584s (parse 0.584s)
+con-ron: checking: 9970 declarations on 1 workers t=0.584s
+con-ron: check 499 (5%) t=0.636s
+con-ron: check 997 (10%) t=0.813s
+con-ron: check 1496 (15%) t=0.920s
+con-ron: check 1994 (20%) t=1.029s
+con-ron: check 2493 (25%) t=1.194s
+con-ron: check 2991 (30%) t=1.272s
+con-ron: check 3490 (35%) t=1.357s
+con-ron: check 3988 (40%) t=1.430s
+con-ron: check 4487 (45%) t=1.505s
+con-ron: check 4985 (50%) t=1.578s
+con-ron: check 5484 (55%) t=1.667s
+con-ron: check 5982 (60%) t=1.747s
+con-ron: check 6481 (65%) t=1.874s
+con-ron: check 6979 (70%) t=2.148s
+con-ron: check 7478 (75%) t=3.299s
+con-ron: check 7976 (80%) t=3.633s
+con-ron: check 8475 (85%) t=3.747s
+con-ron: check 8973 (90%) t=4.220s
+con-ron: check 9472 (95%) t=12.601s
+con-ron: check 9970 (100%) t=23.954s
+con-ron: check done: 9970 declarations t=23.958s (check 23.374s)
+con-ron: done: parse 0.584s, check 23.374s, 1 worker t=23.958s
+con-ron: accepted 9970 declarations (--verified)

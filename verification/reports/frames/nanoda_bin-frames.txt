@@ -1,0 +1,96 @@
+theorem Frames.completeSpectrum (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (groups : LE.le (OfNat.ofNat 2) n) :
+  Iff (Frames.ExistsFrame g n)
+    (And (LE.le (OfNat.ofNat 4) n)
+      (And (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))))
+        (Or (Ne g (OfNat.ofNat 2)) (Ne n (OfNat.ofNat 4))))) :=
+  _
+
+theorem Frames.sufficient (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (lo : LE.le (OfNat.ofNat 4) n)
+  (div : Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))))
+  (ex : Or (Ne g (OfNat.ofNat 2)) (Ne n (OfNat.ofNat 4))) :
+  Frames.Family g n :=
+  _
+
+theorem Frames.noTwoFour : Not (Frames.ExistsFrame (OfNat.ofNat 2) (OfNat.ofNat 4)) := _
+
+theorem Frames.divisible (g n : Nat) :
+  forall [inst._@.Frames.Balance.2431222903._hygCtx._hyg.8 : NeZero g],
+  LE.le (OfNat.ofNat 2) n → Frames.ExistsFrame g n → And (LE.le (OfNat.ofNat 4) n)
+    (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1)))) :=
+  _
+
+theorem Frames.uniformSpectrum (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (three : Dvd.dvd (OfNat.ofNat 3) g)
+  (lo : LE.le (OfNat.ofNat 2) n) :
+  Iff (Frames.ExistsFrame g n)
+    (And (LE.le (OfNat.ofNat 4) n)
+      (Eq (HMod.hMod (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 2)) (OfNat.ofNat 0))) :=
+  _
+
+theorem Frames.allMultiples (g n : Nat) (pos : LT.lt (OfNat.ofNat 0) g) (three : Dvd.dvd (OfNat.ofNat 3) g)
+  (lo : LE.le (OfNat.ofNat 4) n)
+  (parity : Eq (HMod.hMod (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 2)) (OfNat.ofNat 0)) :
+  Frames.Family g n :=
+  _
+
+theorem Frames.allSix (n : Nat) (lo : LE.le (OfNat.ofNat 4) n) : Frames.ExistsFrame (OfNat.ofNat 6) n := _
+
+theorem Frames.allTwelve (n : Nat) (lo : LE.le (OfNat.ofNat 4) n) : Frames.ExistsFrame (OfNat.ofNat 12) n := _
+
+theorem Frames.necessary (g n : Nat) :
+  forall [inst._@.Frames.Necessary.285543849._hygCtx._hyg.8 : NeZero g],
+  LE.le (OfNat.ofNat 2) n → Frames.ExistsFrame g n → And (LE.le (OfNat.ofNat 4) n)
+    (Eq (HMod.hMod (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))) (OfNat.ofNat 2)) (OfNat.ofNat 0)) :=
+  _
+
+theorem UniformReview.missingCount :
+  forall {X : Type 0} {g n : Nat} {q : X → Fin n} {R : UniformReview.Family n X} {S : Finset X}
+    [inst._@.Frames.Unordered.4058028564._hygCtx._hyg.18 : Fintype X],
+  UniformReview.Balanced g q S → UniformReview.IsKirkmanFrame q R → LT.lt (OfNat.ofNat 0) g → LE.le
+      (OfNat.ofNat 2) n →
+  (forall (i : Fin n),
+  Eq (Finset.card (R i)) g) :=
+  _
+
+theorem UniformReview.formulations :
+  forall {X : Type 0} {g n : Nat} {q : X → Fin n} {S : Finset X}
+    [inst._@.Frames.Unordered.3066878287._hygCtx._hyg.18 : Fintype X],
+  UniformReview.Balanced g q S → LT.lt (OfNat.ofNat 0) g → LE.le (OfNat.ofNat 2) n → Iff
+    (Exists
+      (fun (R : UniformReview.Family n X) => And (UniformReview.IsKirkmanFrame q R) (UniformReview.IsSubdesign q R S)))
+    (Frames.ExistsFrame g n) :=
+  _
+
+theorem UniformReview.setSpectrum :
+  forall {X : Type 0} {g n : Nat} {q : X → Fin n} {S : Finset X}
+    [inst._@.Frames.Unordered.881605801._hygCtx._hyg.18 : Fintype X],
+  UniformReview.Balanced g q S → LT.lt (OfNat.ofNat 0) g → LE.le (OfNat.ofNat 2) n → Iff
+    (Exists
+      (fun (R : Fin n → Finset (Finset (Finset X))) =>
+      And (UniformReview.IsKirkmanFrame q R) (UniformReview.IsSubdesign q R S)))
+    (And (LE.le (OfNat.ofNat 4) n)
+      (And (Dvd.dvd (OfNat.ofNat 6) (HMul.hMul g (HSub.hSub n (OfNat.ofNat 1))))
+        (Or (Ne g (OfNat.ofNat 2)) (Ne n (OfNat.ofNat 4))))) :=
+  _
+
+theorem Frames.Family.fiveColumns :
+  forall {g : Nat},
+  Frames.Family g (OfNat.ofNat 5) → Frames.Family g (OfNat.ofNat 7) → Frames.Family g (OfNat.ofNat 35) :=
+  _
+
+theorem Frames.Seeds.thirtyNine : Frames.Family (OfNat.ofNat 3) (OfNat.ofNat 39) := _
+
+theorem Frames.Seeds.smallThree (k : Nat) (lo : LE.le (OfNat.ofNat 2) k) (hi : LE.le k (OfNat.ofNat 21)) :
+  Frames.Family (OfNat.ofNat 3) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)) :=
+  _
+
+theorem Frames.Seeds.f8_4 : Frames.Family (OfNat.ofNat 8) (OfNat.ofNat 4) := _
+
+theorem Frames.Seeds.f12_10 : Frames.Family (OfNat.ofNat 12) (OfNat.ofNat 10) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 10819 declarations with no errors
